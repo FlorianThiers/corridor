@@ -6,13 +6,13 @@ assert.equal(normalizeAuthEmail('  Matty@Example.com  '), 'matty@example.com')
 assert.equal(normalizeAuthEmail('user@corridor.gent'), 'user@corridor.gent')
 
 assert.equal(authErrorMessage({ message: 'Invalid login credentials' }), 'Invalid login credentials')
-assert.match(
+assert.equal(
   friendlyAuthError('Invalid login credentials', 'fallback'),
-  /Onjuist e-mailadres of wachtwoord/
+  'Onjuist e-mailadres of wachtwoord.'
 )
-assert.match(
+assert.equal(
   friendlyAuthError(authErrorMessage({ message: 'Invalid login credentials' }), 'fallback'),
-  /Onjuist e-mailadres of wachtwoord/
+  'Onjuist e-mailadres of wachtwoord.'
 )
 assert.equal(
   friendlyAuthError('Email not confirmed', 'fallback'),

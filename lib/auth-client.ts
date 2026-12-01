@@ -30,7 +30,7 @@ export function friendlyAuthError(raw: string, fallback: string): string {
     msg.includes('invalid credentials') ||
     msg.includes('invalid email or password')
   ) {
-    return 'Onjuist e-mailadres of wachtwoord. Controleer spaties of hoofdletters in je e-mail.'
+    return 'Onjuist e-mailadres of wachtwoord.'
   }
   if (msg.includes('email not confirmed')) {
     return 'Je e-mailadres is nog niet bevestigd. Check je inbox (ook spam) of vraag een nieuwe link aan.'
