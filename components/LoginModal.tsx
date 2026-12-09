@@ -1,10 +1,10 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/hooks/useAuth'
-import { friendlyAuthError, normalizeAuthEmail } from '@/lib/auth-client'
+import { authErrorMessage, friendlyAuthError, normalizeAuthEmail } from '@/lib/auth-client'
 import { ensureUserProfileRow } from '@/lib/ensure-user-profile'
 
 type Tab = 'login' | 'signup' | 'forgot-password'
@@ -73,7 +73,7 @@ export function LoginModal() {
     window.addEventListener('openLoginModal', handleOpenModal)
     document.addEventListener('click', handleLoginClick)
 
-  // Sluit alleen bij bestaande sessie. Na login tonen we eerst de bevestiging (zie handleLogin).
+    // Sluit alleen bij bestaande sessie. Na login tonen we eerst de bevestiging (zie handleLogin).
     if (user && !errorParam && !successParam && !success && !blockAutoCloseRef.current) {
       setIsOpen(false)
     }
@@ -120,16 +120,7 @@ export function LoginModal() {
         router.refresh()
       }, 1500)
     } catch (err: unknown) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : typeof err === 'object' &&
-              err !== null &&
-              'message' in err &&
-              typeof (err as { message: unknown }).message === 'string'
-            ? (err as { message: string }).message
-            : ''
-      setError(friendlyAuthError(message, 'Inloggen mislukt. Probeer opnieuw.'))
+      setError(friendlyAuthError(authErrorMessage(err), 'Inloggen mislukt. Probeer opnieuw.'))
     } finally {
       setLoading(false)
     }
@@ -164,8 +155,8 @@ export function LoginModal() {
 
       setSignupDone(true)
       setSuccess('Account aangemaakt! Check je email voor verificatie (ook spam). Daarna kun je inloggen.')
-    } catch (err: any) {
-      setError(friendlyAuthError(err?.message || '', 'Registratie mislukt. Probeer opnieuw.'))
+    } catch (err: unknown) {
+      setError(friendlyAuthError(authErrorMessage(err), 'Registratie mislukt. Probeer opnieuw.'))
     } finally {
       setLoading(false)
     }
@@ -188,8 +179,8 @@ export function LoginModal() {
       if (resetError) throw resetError
 
       setSuccess('Reset link is verzonden naar je emailadres. Check je inbox (en spam folder).')
-    } catch (err: any) {
-      setError(friendlyAuthError(err?.message || '', 'Fout bij verzenden van reset link. Probeer opnieuw.'))
+    } catch (err: unknown) {
+      setError(friendlyAuthError(authErrorMessage(err), 'Fout bij verzenden van reset link. Probeer opnieuw.'))
     } finally {
       setLoading(false)
     }
@@ -297,7 +288,7 @@ export function LoginModal() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none z-[10004] flex items-center justify-center w-6 h-6 pointer-events-auto"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-700 hover:text-gray-900 z-[10004] flex items-center justify-center w-6 h-6 pointer-events-auto"
                     style={{ position: 'absolute' }}
                     aria-label={showPassword ? 'Wachtwoord verbergen' : 'Wachtwoord tonen'}
                   >
@@ -326,7 +317,7 @@ export function LoginModal() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition-colors font-medium disabled:opacity-50"
+                className="w-full bg-pink-600 text-white py-2 rounded-lg hover:bg-pink-700 transition-colors font-medium disabled:opacity-50"
               >
                 {loading ? 'Bezig...' : 'Inloggen'}
               </button>
@@ -385,7 +376,7 @@ export function LoginModal() {
                   <button
                     type="button"
                     onClick={() => setShowSignupPassword(!showSignupPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none z-[10004] flex items-center justify-center w-6 h-6 pointer-events-auto"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-700 hover:text-gray-900 z-[10004] flex items-center justify-center w-6 h-6 pointer-events-auto"
                     style={{ position: 'absolute' }}
                     aria-label={showSignupPassword ? 'Wachtwoord verbergen' : 'Wachtwoord tonen'}
                   >
@@ -405,7 +396,7 @@ export function LoginModal() {
               <button
                 type="submit"
                 disabled={loading || signupDone}
-                className="w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition-colors font-medium disabled:opacity-50"
+                className="w-full bg-pink-600 text-white py-2 rounded-lg hover:bg-pink-700 transition-colors font-medium disabled:opacity-50"
               >
                 {loading ? 'Bezig...' : signupDone ? 'Check je email' : 'Registreren'}
               </button>
@@ -445,7 +436,7 @@ export function LoginModal() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition-colors font-medium disabled:opacity-50"
+                className="w-full bg-pink-600 text-white py-2 rounded-lg hover:bg-pink-700 transition-colors font-medium disabled:opacity-50"
               >
                 {loading ? 'Bezig...' : 'Verstuur reset link'}
               </button>

@@ -246,19 +246,22 @@ function createAuth() {
   }
 }
 
-/** Eén in-memory client. Auth-status blijft op dit object (browser-singleton). */
-function createE2EStorage() {
+function createStorage() {
+  const base =
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, '') || 'http://127.0.0.1:54321'
+
   return {
     from(bucket: string) {
       return {
-        getPublicUrl(fileName: string) {
+        getPublicUrl(path: string) {
           return {
-            data: {
-              publicUrl: `http://127.0.0.1:54321/storage/v1/object/public/${bucket}/${fileName}`,
-            },
+            data: { publicUrl: `${base}/storage/v1/object/public/${encodeURIComponent(bucket)}/${path}` },
           }
         },
-        async list() {
+        async list(
+          _path?: string,
+          _options?: { limit?: number; sortBy?: { column: string; order: string } },
+        ) {
           return { data: [] as { name: string }[], error: null }
         },
       }
@@ -266,11 +269,12 @@ function createE2EStorage() {
   }
 }
 
+/** Eén in-memory client. Auth-status blijft op dit object (browser-singleton). */
 export function createE2ESupabase() {
   const auth = createAuth()
   return {
     auth,
-    storage: createE2EStorage(),
+    storage: createStorage(),
     from(table: string) {
       return new E2EQuery(table)
     },
