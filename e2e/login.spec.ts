@@ -19,7 +19,7 @@ test.describe('loginmodal', () => {
     await page.getByLabel('Email').fill(E2E_EMAIL)
     await page.locator('#login-password').fill('fout-wachtwoord')
     await dialog.getByRole('button', { name: 'Inloggen' }).click()
-    await expect(dialog.getByText('Onjuist e-mailadres of wachtwoord.')).toBeVisible()
+    await expect(dialog.getByText(/Onjuist e-mailadres of wachtwoord/)).toBeVisible()
 
     await page.locator('#login-password').fill(E2E_PASSWORD)
     await dialog.getByRole('button', { name: 'Inloggen' }).click()

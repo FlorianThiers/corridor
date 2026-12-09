@@ -68,3 +68,4 @@ public/backup/
 *.tsbuildinfo
 .vercel
 supabase/.temp/
+test-results/

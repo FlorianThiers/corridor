@@ -199,7 +199,9 @@ export function LoginModal() {
       }
       if (event.key !== 'Tab' || !dialogRef.current) return
       const items = Array.from(
-        dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), textarea, select')
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), textarea, select',
+        ),
       )
       if (items.length === 0) return
       const first = items[0]
